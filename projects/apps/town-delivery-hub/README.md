@@ -50,7 +50,7 @@ web panel.
 
 ## What it does today (and what's next)
 
-Status: **idea** - captured 2026-11-28; no design or code yet.
+Status: **building M1** - stack chosen 2026-11-28 (Mercur base + own rider app); walking skeleton in progress.
 
 Next: answer the open questions in [`idea.md`](./idea.md) (town, rider
 model, business model), then fill [`spec/`](./spec/README.md) and pick a
@@ -60,7 +60,7 @@ stack. Roadmap in [`plan/`](./plan/README.md).
 
 ## Tech stack
 
-Undecided. See the open question in [`spec/README.md`](./spec/README.md).
+Mercur (multi-vendor marketplace on MedusaJS) + PostgreSQL backend with a custom delivery module; Next.js customer storefront; Mercur vendor and admin panels; a mobile-first rider web app. Details in [`spec/README.md`](./spec/README.md#tech-stack).
 
 ---
 
@@ -86,4 +86,5 @@ town-delivery-hub/
 
 ## Recent changes
 
+- _2026-11-28_ · tech stack decided: Mercur/Medusa base, web storefront, vendor/admin panels, rider PWA
 - _2026-11-28_ · initial idea capture (users, flows, constraints, open questions)

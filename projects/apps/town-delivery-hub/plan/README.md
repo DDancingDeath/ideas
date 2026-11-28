@@ -4,7 +4,7 @@ For "what to build", see [`../spec/`](../spec/README.md).
 
 ## Current status
 
-Idea captured 2026-11-28. No design, mockups or code yet.
+Idea captured 2026-11-28. Stack chosen the same day; M1 walking skeleton being built in the private repo [DDancingDeath/town-delivery-hub](https://github.com/DDancingDeath/town-delivery-hub).
 
 ## Roadmap
 
@@ -32,4 +32,4 @@ Idea captured 2026-11-28. No design, mockups or code yet.
 
 ## Decision log
 
-- _none yet_
+- 2026-11-28 · Build on Mercur (MIT, multi-vendor layer on MedusaJS) plus our own rider module and rider app · Mercur already gives shop sign-up, vendor panel, admin, commissions and payouts; only riders/dispatch are missing · Considered: Enatega (all five apps, but backend is paid/proprietary), plain Medusa or Saleor (single-store, would need the whole marketplace layer), Flutter + Firebase from scratch (cheapest to host, but everything built by hand).
