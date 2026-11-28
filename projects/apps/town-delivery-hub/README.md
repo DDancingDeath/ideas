@@ -86,5 +86,6 @@ town-delivery-hub/
 
 ## Recent changes
 
+- _2026-11-28_ · customer surface: website first (Zomato/Swiggy-style), with Android and desktop apps wrapping it
 - _2026-11-28_ · tech stack decided: Mercur/Medusa base, web storefront, vendor/admin panels, rider PWA
 - _2026-11-28_ · initial idea capture (users, flows, constraints, open questions)

@@ -33,9 +33,9 @@ Primary journeys:
 | --- | --- |
 | Marketplace backend | Mercur 2.x (multi-vendor layer on MedusaJS v2), Node.js, PostgreSQL |
 | Delivery | Custom module on the same backend: riders, deliveries, delivery state machine |
-| Customer | Web storefront (Next.js), mobile-first |
+| Customer | Website (Next.js) in the style of Zomato / Swiggy; installable PWA. Android app (Capacitor) and Windows desktop app (Electron) load the same website |
 | Shop | Mercur vendor panel (web) |
-| Rider | Mobile-first web app (PWA) |
+| Rider | Mobile-first web app (PWA), wrapped as an Android app (Capacitor) |
 | Admin | Mercur admin panel (web), plus Riders and Deliveries pages |
 
 ## Glossary and vocabulary
