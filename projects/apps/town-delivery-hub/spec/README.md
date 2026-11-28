@@ -27,6 +27,17 @@ Primary journeys:
 4. Rider delivery: receive assignment → accept → pick up → deliver → collect COD if any.
 5. Admin: approve shops/riders, set zones and fees, handle cancellations/refunds, view daily report.
 
+## Tech stack
+
+| Layer | Choice |
+| --- | --- |
+| Marketplace backend | Mercur 2.x (multi-vendor layer on MedusaJS v2), Node.js, PostgreSQL |
+| Delivery | Custom module on the same backend: riders, deliveries, delivery state machine |
+| Customer | Web storefront (Next.js), mobile-first |
+| Shop | Mercur vendor panel (web) |
+| Rider | Mobile-first web app (PWA) |
+| Admin | Mercur admin panel (web), plus Riders and Deliveries pages |
+
 ## Glossary and vocabulary
 
 | Term | Definition |
@@ -89,8 +100,6 @@ Primary journeys:
 
 ## Open questions
 
-- `TODO(spec, blocks: M1)` — Tech stack? **Default:** Flutter apps (customer, shop, rider) + Firebase (Auth, Firestore, Cloud Functions, FCM) + web admin panel.
-- `TODO(spec, blocks: M1)` — One app with roles or three apps? **Default:** one customer app, one combined shop+rider "partner" app, web admin.
 - `TODO(spec, blocks: M2)` — Rider model: shared pool, shop's own rider, or both? **Default:** both; shop can self-deliver, otherwise pool rider.
 - `TODO(spec, blocks: M2)` — Rider assignment: auto-nearest or admin manual? **Default:** admin manual in M2, auto-nearest later.
 - `TODO(spec, blocks: M2)` — Multi-shop cart? **Default:** no; one order = one shop.
