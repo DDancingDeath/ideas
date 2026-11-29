@@ -70,7 +70,7 @@ Mercur (multi-vendor marketplace on MedusaJS) + PostgreSQL backend with a custom
 2. `spec/` - source of truth for **what to build**. Start at
    `spec/README.md`.
 3. `plan/` - status, roadmap, known issues.
-4. `prompts/build-from-spec.md` - paste to a coding agent to build.
+4. `prompts/production-build-brief.md` - the production requirements brief; `prompts/build-from-spec.md` - generic build prompt.
 
 ## Layout
 
@@ -86,6 +86,7 @@ town-delivery-hub/
 
 ## Recent changes
 
+- _2026-11-29_ · production build brief added (prompts/production-build-brief.md): all three delivery modes, ledger, dispatch engine, multi-town, assisted ordering
 - _2026-11-28_ · customer surface: website first (Zomato/Swiggy-style), with Android and desktop apps wrapping it
 - _2026-11-28_ · tech stack decided: Mercur/Medusa base, web storefront, vendor/admin panels, rider PWA
 - _2026-11-28_ · initial idea capture (users, flows, constraints, open questions)
