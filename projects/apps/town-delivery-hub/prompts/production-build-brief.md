@@ -1238,3 +1238,114 @@ BEGIN by inspecting the repository and producing the architecture and execution 
 
 Do not start by generating random UI screens.
 ```r
+
+==================================================
+ADDENDUM 1 (2026-11-29) — ADDITIONAL MARKETPLACE VERTICALS
+==================================================
+
+The platform must support a multi-vertical hyperlocal marketplace.
+
+The platform supports:
+
+1. Local retail.
+2. Food and restaurants.
+3. Electronics and consumer goods.
+4. Home and personal services.
+5. Local pickup and drop.
+6. Future configurable marketplace verticals.
+
+Do not assume every marketplace transaction is a product purchase or delivery.
+
+Distinguish between:
+
+PRODUCT COMMERCE:
+- Products. SKUs. Variants. Inventory. Cart. Checkout. Payments. Fulfillment. Delivery. Returns. Refunds.
+
+SERVICE COMMERCE:
+- Services. Providers. Professionals. Skills. Service areas. Availability. Appointment slots. Scheduling. Booking. Assignment. Diagnosis. Quotes. Customer approval. Job execution. Completion. Service payment. Warranty. Complaints. Disputes.
+
+==================================================
+ELECTRONICS MARKETPLACE
+==================================================
+
+Support electronics and consumer goods.
+
+Implement:
+- Product specifications. Brands. Models. Variants. SKU-level inventory.
+- Serial numbers and IMEI where applicable.
+- Warranty. Manufacturer warranty. Seller warranty.
+- High-value transaction controls.
+- Scheduled delivery. Special handling. Installation.
+- Returns. Replacements.
+- Product comparison. Structured search. Category-specific attributes.
+
+Do not assume all products have identical return policies, warranty rules, inventory semantics or delivery requirements.
+
+==================================================
+SERVICE MARKETPLACE
+==================================================
+
+Implement a configurable services marketplace.
+
+Support:
+- Independent professionals. Service businesses. Multi-technician teams.
+- Service categories. Service catalogue. Skills. Certifications. Provider verification.
+- Service areas. Availability. Working hours. Calendar. Breaks. Leave.
+- Appointment slots. Job duration. Travel time. Scheduling buffers. Customer-selected appointments.
+- Provider assignment. Auto-assignment. Manual assignment.
+- Booking acceptance. Booking rejection. Rescheduling. Cancellation. Customer no-show. Provider no-show.
+- Service inspection. Diagnosis. Quotes. Quote revisions. Customer quote approval.
+- Job execution. Job status. Before/after photos. Completion confirmation.
+- Service payments. Refunds. Complaints. Disputes. Ratings. Service warranty.
+- Provider commission. Provider settlements.
+
+==================================================
+SERVICE PRICING
+==================================================
+
+Support: fixed pricing, package pricing, starting price, inspection fees, hourly pricing, unit-based pricing, quotation-based pricing.
+
+Never allow unauthorized or unapproved price changes.
+Maintain quote revisions and customer approval records.
+Require explicit customer approval before executing additional work that changes the agreed price or scope.
+
+==================================================
+SERVICE SCHEDULING ENGINE
+==================================================
+
+Build a dedicated scheduling and assignment engine. Do not reuse delivery dispatch logic blindly.
+
+Consider: professional skills, availability, existing appointments, service duration, travel time, buffer, working hours, breaks, leave, service areas, customer time preference, team availability, equipment requirements, provider acceptance, assignment timeout, rescheduling, cancellation, no-show, concurrent bookings.
+
+Prevent overlapping assignments. Make scheduling concurrency-safe. Define booking lifecycle states and valid transitions.
+
+==================================================
+SERVICE PROVIDER APPLICATION
+==================================================
+
+Build a dedicated professional experience. Professionals can: register, complete verification, manage profile, manage skills, configure availability, manage service areas, accept and reject bookings, navigate to customers, contact customers securely, inspect jobs, submit quotations, request customer approval, update job status, upload evidence, complete jobs, view earnings, view payouts, view reviews, raise disputes, manage leave.
+
+Support service businesses with multiple professionals and technician assignment.
+
+Do not force service providers into the shop or rider data model.
+
+==================================================
+SERVICE ADMINISTRATION
+==================================================
+
+Admin must be able to: approve providers, verify credentials, manage service categories, manage pricing rules, manage service zones, manage bookings, manage appointment schedules, assign professionals, reassign professionals, handle cancellations, resolve disputes, manage refunds, review job evidence, suspend providers, manage provider payouts, monitor service quality, monitor customer complaints.
+
+==================================================
+UNIFIED MARKETPLACE
+==================================================
+
+The platform must offer one unified customer experience while maintaining appropriate distinct workflows for products, deliveries and services.
+
+Do not force service bookings into the product cart or delivery order state machine.
+
+Define shared platform capabilities and separate domain-specific capabilities.
+
+Reuse infrastructure where appropriate: identity, notifications, location, payments, financial ledger, reviews, support, promotions, analytics, audit.
+
+Keep product fulfillment and service execution separate domain models.
+```

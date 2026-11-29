@@ -86,6 +86,7 @@ town-delivery-hub/
 
 ## Recent changes
 
+- _2026-11-29_ · brief addendum 1: multi-vertical marketplace — electronics, home and personal services (providers, scheduling, quotes), unified customer experience
 - _2026-11-29_ · production build brief added (prompts/production-build-brief.md): all three delivery modes, ledger, dispatch engine, multi-town, assisted ordering
 - _2026-11-28_ · customer surface: website first (Zomato/Swiggy-style), with Android and desktop apps wrapping it
 - _2026-11-28_ · tech stack decided: Mercur/Medusa base, web storefront, vendor/admin panels, rider PWA
