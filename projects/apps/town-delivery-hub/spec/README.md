@@ -48,11 +48,25 @@ Primary journeys:
 | Shop category | One of: Grocery, Food, Sweets & Bakery, Dairy, Fruits & Vegetables, Medicine, Stationery, Hardware, Other. |
 | Product | An item a shop sells: name, photo, unit, price, in-stock flag. |
 | Customer | A resident who places orders. |
-| Rider | A delivery person assigned to orders. |
+| Rider | A delivery person. Either a **town rider** (shared platform pool, dispatched by the platform) or a **shop rider** (belongs to one shop, sees only that shop's orders). |
 | Admin | Operator of a town. |
-| Order | One customer purchase from **one** shop. |
+| Parent order | One customer checkout. May contain items from several shops. |
+| Shop order | The part of a parent order that one shop fulfils. Each shop order is accepted, prepared, delivered, refunded and settled independently. |
+| Delivery mode | How a shop order is delivered — see [Delivery modes](#delivery-modes). |
 
-### Order states (the only order state machine)
+### Delivery modes
+
+| Mode | Who delivers | Escalation |
+| --- | --- | --- |
+| Shop delivery | The shop's own shop riders | None |
+| Town Hub delivery | Town riders dispatched by the platform | None |
+| Shop first, Town Hub backup | Shop riders first | Escalates to Town Hub when configured criteria are met (timeout, no shop rider available) |
+
+A delivery is actively owned by at most one rider at any time.
+
+### Shop order states (draft)
+
+Draft for a single shop order. The full parent-order, shop-order and delivery state machines (payment, partial cancellation, refunds, escalation) are being designed in the production architecture and will replace this table.
 
 | State | Meaning | Next states |
 | --- | --- | --- |
@@ -86,7 +100,7 @@ Primary journeys:
 - **Shop** — owner phone, name, categories, location, timings, documents (FSSAI / drug licence / GST), approval state, online flag.
 - **Product** — shop, name, photo, unit, price, in-stock flag, category.
 - **Customer** — phone, name, saved addresses.
-- **Order** — customer, shop, line items (product snapshot + qty + price), address, payment method, fees, state, timestamps per state.
+- **Parent order** — customer, payment, shop orders. **Shop order** — shop, delivery mode, line items (product snapshot + qty + price), address, payment method, fees, state, timestamps per state.
 - **Rider** — phone, name, vehicle, documents, approval state, online flag, current location.
 - **Payment / Settlement** — per order collection; periodic payout per shop and rider.
 
@@ -100,12 +114,9 @@ Primary journeys:
 
 ## Open questions
 
-- `TODO(spec, blocks: M2)` — Rider model: shared pool, shop's own rider, or both? **Default:** both; shop can self-deliver, otherwise pool rider.
-- `TODO(spec, blocks: M2)` — Rider assignment: auto-nearest or admin manual? **Default:** admin manual in M2, auto-nearest later.
-- `TODO(spec, blocks: M2)` — Multi-shop cart? **Default:** no; one order = one shop.
-- `TODO(spec, blocks: M3)` — UPI integration: payment gateway or UPI intent to shop's VPA? **Default:** payment gateway with split settlement.
+- `TODO(spec, blocks: M3)` — UPI integration: which payment gateway? **Default:** an Indian gateway with UPI; use split/route settlement only if the chosen gateway and merchant arrangement support it, otherwise platform collects and settles via the ledger.
 - `TODO(spec, blocks: M3)` — Business model values for the configuration table above. **Default:** decided with first shops in pilot.
 
 ## Out of scope
 
-Inter-city courier, in-store POS, ads, own inventory.
+Inter-city courier, ads, own inventory (dark stores), ultra-fast delivery promises. In-store POS is an optional integration, not a built-in POS.
