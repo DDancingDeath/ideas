@@ -71,9 +71,10 @@ Suggested, not decided: a native Android app in Kotlin, set as the default home 
 
 1. [`idea.md`](./idea.md): the vision, limits and open questions.
 2. [`spec/README.md`](./spec/README.md): **placeholder.** Write it before building.
-3. [`plan/README.md`](./plan/README.md): the order of work.
+3. [`plan/README.md`](./plan/README.md): the order of work, and links to the research behind it.
 4. [`prompts/build-from-spec.md`](./prompts/build-from-spec.md): **placeholder** until the spec exists.
 
 ## Recent changes
 
+- _2026-12-29_ · Added feasibility research and a revised first prototype: a hands-free app with a dark screen, WhatsApp and a memory of people. See [`plan/README.md`](./plan/README.md). No code.
 - _2026-12-26_ · Idea captured: problem, prototype approach, open questions. No code.
