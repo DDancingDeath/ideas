@@ -2,7 +2,7 @@
 
 > A phone with no home screen, app grid or menus. One agent lives on it, you talk to it like a person, and it does the thing: places the call, plays the movie, sends the message.
 
-- **Status:** idea captured, no build yet. I want to try a prototype.
+- **Status:** spec written for the first prototype. Not tested on a phone yet.
 - **Audience:** me. This is a personal experiment.
 
 ---
@@ -29,7 +29,7 @@ Users, success criteria and non-goals are in [`idea.md`](./idea.md).
 
 ## How it might work
 
-A whole new operating system is the vision. The first prototype is an **Android launcher**: an app that replaces the home screen, so the phone opens to the agent.
+A whole new operating system is the vision. The first prototype is a **normal Android app**. If that works, it becomes an **Android launcher**, so the phone opens to the agent.
 
 ```
 You speak
@@ -44,14 +44,14 @@ Listen ──► Understand ──► Safe to just do? ──yes──► Do it 
 ```
 
 - **A fixed list of actions.** The agent chooses from actions the app defines. It can't invent one.
-- **Trust levels.** Harmless things happen at once. Anything that spends money, sends something to others or deletes needs a spoken yes.
+- **Trust levels.** A video search happens at once. A call is announced and can be cancelled. A message needs a yes.
 - **The screen is for content.** It shows a movie, photo or map when that is the answer, not menus.
 
 ---
 
 ## What it does today (and what's next)
 
-Nothing is built. The first step is three commands that feel effortless: **call someone, play something, send a message**. See [`plan/README.md`](./plan/README.md).
+The spec covers three commands: **call someone, send a message, search for a video**. The next step is trying them on a real phone in practice mode. See [`plan/README.md`](./plan/README.md).
 
 Related ideas:
 
@@ -63,18 +63,19 @@ Related ideas:
 
 ## Tech stack
 
-Suggested, not decided: a native Android app in Kotlin, set as the default home app. The speech and language model choices are open (see [`idea.md`](./idea.md)).
+A native Android app in Kotlin (suggested). It uses the phone's own speech service, and fixed rules instead of a language model.
 
 ---
 
 ## Reading order for an agent
 
 1. [`idea.md`](./idea.md): the vision, limits and open questions.
-2. [`spec/README.md`](./spec/README.md): **placeholder.** Write it before building.
-3. [`plan/README.md`](./plan/README.md): the order of work, and links to the research behind it.
-4. [`prompts/build-from-spec.md`](./prompts/build-from-spec.md): **placeholder** until the spec exists.
+2. [`spec/README.md`](./spec/README.md): what to build, with every limit and rule.
+3. [`plan/README.md`](./plan/README.md): the order of work, decisions, a checklist for testing on a phone, and the research.
+4. [`prompts/build-from-spec.md`](./prompts/build-from-spec.md): a prompt to continue the work.
 
 ## Recent changes
 
+- _2026-12-31_ · Wrote the functional spec, phone test checklist and build prompt, and recorded the decisions behind them.
 - _2026-12-29_ · Added feasibility research and a revised first prototype: a hands-free app with a dark screen, WhatsApp and a memory of people. See [`plan/README.md`](./plan/README.md). No code.
 - _2026-12-26_ · Idea captured: problem, prototype approach, open questions. No code.

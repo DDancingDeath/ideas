@@ -43,11 +43,12 @@ Starting targets for the prototype, to be adjusted once it can be measured:
 
 ## Open questions
 
-- [ ] **How does it start listening?** Press to talk, or a wake word? Default: press to talk first.
-- [ ] **Where does the thinking happen?** On the phone, in the cloud, or both? Default: simple commands on the phone, the rest in the cloud.
-- [ ] **What works without internet?** Default: at least calls to saved contacts.
-- [ ] **What needs a spoken yes?** Default: messages, money and anything deleted. Calls go straight through only when one contact clearly matches.
-- [ ] **How do I see what it did?** Default: a simple list of actions, with undo where possible.
-- [ ] **What happens in noisy or quiet places?** Default: allow typing as a fallback.
-- [ ] **Which languages?** English, Hindi, or a mix of both in one sentence?
-- [ ] **Which video app plays the film?** Test which ones accept a play request.
+- [x] **How does it start listening?** Press to talk. A wake word comes later.
+- [x] **Where does the thinking happen?** On the phone, with fixed rules. No cloud AI for now.
+- [x] **What works without internet?** Typed commands, calls and texts. Speech works offline only if the phone supports it. WhatsApp and YouTube need internet.
+- [x] **What needs a yes?** Every message. Calls are announced and can be cancelled. See [confirmation rules](./spec/README.md#confirmation-rules).
+- [x] **How do I see what it did?** The conversation on screen, and a Learned screen where each item can be deleted. There is no undo for a call or message.
+- [x] **What happens in noisy or quiet places?** Every command can be typed.
+- [x] **Which languages?** English, Hindi and a mix of both. Replies are in English.
+- [ ] **Which video app plays the film?** Test which ones accept a play request. Default: YouTube search only.
+- [ ] **What should the 3-second call target measure?** The cancel window makes a 3-second start impossible. Default: the time until it says who it is calling.
