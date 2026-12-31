@@ -63,7 +63,7 @@ Related ideas:
 
 ## Tech stack
 
-A native Android app in Kotlin (suggested). It uses the phone's own speech service, and fixed rules instead of a language model.
+A native Android app in Kotlin (suggested). It uses the phone's own speech service, and fixed rules to understand commands. An AI model for that step comes next.
 
 ---
 
@@ -76,6 +76,7 @@ A native Android app in Kotlin (suggested). It uses the phone's own speech servi
 
 ## Recent changes
 
+- _2026-12-31_ · Spec: safer rules for unclear names, spoken yeses, calls it can't listen during and emergency words. Next stage is an AI model for understanding.
 - _2026-12-31_ · Wrote the functional spec, phone test checklist and build prompt, and recorded the decisions behind them.
 - _2026-12-29_ · Added feasibility research and a revised first prototype: a hands-free app with a dark screen, WhatsApp and a memory of people. See [`plan/README.md`](./plan/README.md). No code.
 - _2026-12-26_ · Idea captured: problem, prototype approach, open questions. No code.

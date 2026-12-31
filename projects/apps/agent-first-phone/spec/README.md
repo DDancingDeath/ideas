@@ -2,7 +2,7 @@
 
 This is the **source of truth for what to build**: a normal Android app that takes a typed or spoken command and calls, texts, sends a WhatsApp message or searches YouTube.
 
-Names and numbers in examples are invented. The example phone book is Asha Verma, Asha Rao, Ravi, Neha Kapoor and Papa. Words in `code style` such as `callCancelWindow` are keys in [Constants](#constants-single-home).
+Names and numbers in examples are invented. The example phone book is Asha Verma, Asha Rao, Ravi, Neha Kapoor, Papa, Meena Office and Dev Zutshi. Words in `code style` such as `callCancelWindow` are keys in [Constants](#constants-single-home).
 
 ## Scope
 
@@ -12,7 +12,8 @@ Names and numbers in examples are invented. The example phone book is Asha Verma
 | Platform | `minAndroid` or newer; Kotlin (suggested) |
 | Input | Typing, or a talk button: hold to talk, or tap to listen until a pause |
 | Command languages | English, Hinglish, and Hindi in Devanagari. Replies are in English |
-| Understanding | Fixed rules on the phone. No AI model and no internet use by the app |
+| Understanding | Turning words into a command. Fixed rules on the phone, until an AI model takes over this step in M1 |
+| Safety | Confirmation, choosing the person, emergency and WhatsApp checks are always fixed rules |
 | Actions | Only those under [Commands](#commands). Anything else does nothing and says so |
 
 ## Glossary
@@ -38,7 +39,7 @@ Names and numbers in examples are invented. The example phone book is Asha Verma
 | No | "no", "cancel", "nahi", "ruko" | Drop what is waiting |
 | Emergency | "call police", "ambulance bulao", "call 112" | Open the phone dialler. See [Emergency](#emergency) |
 
-- "Text" and "tell" don't choose an app. "SMS" and "WhatsApp" do.
+- "Text" and "SMS" mean a text message, and "WhatsApp" means WhatsApp. "Tell Ravi I'm late" names no app, so the last app used for that person is used, or else it asks.
 - The message text is kept exactly as heard or typed.
 - An unsaved number works for calls and messages.
 
@@ -56,7 +57,7 @@ Only one request is open at a time.
 | `ChooseSim` | Which SIM | `questionExpiry` | Drop it |
 | `ConfirmMessage` | A yes to the read-back | `confirmExpiry` | Drop it |
 | `CallAnnouncing` | The announcement to end | `announceCap` | `CallNeedsTap` |
-| `CallWindow` | A chance to cancel | `callCancelWindow` | Call |
+| `CallWindow` | A chance to cancel | `callCancelWindow` | Call, if it could be stopped. See [Stopping a call](#stopping-a-call) |
 | `CallNeedsTap` | A tap on Call now, or a yes | `confirmExpiry` | Drop it |
 | `Working` | The result of a call or send | `callResultLimit`, `smsResultLimit`, `whatsAppResultLimit` | Say the result is unknown. Never retry |
 
@@ -70,7 +71,8 @@ A step is skipped when its answer is already known.
 | `Idle`, message | `ChoosePerson` → `ChooseNumber` → `AskText` → `ChooseApp` → `ChooseSim` (text messages only) → `ConfirmMessage` |
 | `Idle`, name rule | `ChoosePerson` → `Idle` |
 | `CallAnnouncing` | `CallWindow` if it was heard; `CallNeedsTap` if it could not be spoken or was cut short; `Working` on a yes |
-| `CallWindow`, `CallNeedsTap` | `Working` |
+| `CallWindow` | `Working`; `CallNeedsTap` if it can't be stopped |
+| `CallNeedsTap` | `Working` |
 | `ConfirmMessage` | `Working` on a yes; back to an earlier step or a new read-back after a change |
 | `Working` | `Idle` |
 | Any waiting state | `Idle` on a no; the start of a new command, which replaces the old one (not in `AskText`) |
@@ -78,7 +80,7 @@ A step is skipped when its answer is already known.
 
 - In practice mode, calls and texts go to `Idle` instead of `Working`.
 - An answer counts only for the question that was open when the owner began to speak or type. A late yes never confirms a newer question.
-- In `AskText`, the words are the message, even "yes" or "call Neha". Emergency requests and clear refusals such as "don't send it" are the exceptions. If the words may be a refusal, such as "no", ask "Cancel, or send those words?".
+- In `AskText`, the words are the message, even "yes" or "call Neha". Emergency requests and clear refusals such as "don't send it" are the exceptions. If the words may be a refusal, such as "no", ask "Cancel, or send those words?". A bare emergency word has its own question. See [Emergency](#emergency).
 - In `Working`, new commands are refused, except an emergency request. "Stop" stops a WhatsApp send that has not been pressed. A text or call can't be stopped.
 
 ## Confirmation rules
@@ -95,7 +97,27 @@ A step is skipped when its answer is already known.
 | Correction | "no, call Neha" or "not Ravi, Neha": announce again with a new window | "send it to Neha instead", "WhatsApp pe bhejo", "change it to I'm here": read back again and wait for a new yes |
 | "Wrong person" | Offer other matches. Never assume the next one | Same |
 
-A question such as "yes?" is never a yes. Words that hold both a yes and a no are never a yes.
+### Stopping a call
+
+A call starts by itself only if the owner could have stopped it.
+
+| Command was | Cancel button | Listening | Result |
+|---|---|---|---|
+| Typed | In view | Any | Call when `CallWindow` ends |
+| Spoken, or button not in view | Any | Ready for at least `cancelReadyTime` when `CallWindow` ends | Call |
+| Spoken, or button not in view | Any | Not ready for that long | Wait up to `cancelReadyCap` more, then `CallNeedsTap` |
+| Spoken, or button not in view | Any | Not possible: no microphone access, no speech service, or it failed | `CallNeedsTap` at once |
+
+`CallNeedsTap` says why, and lifts the dark screen so the button can be seen.
+
+### What counts as a yes
+
+| Question is | A spoken or typed yes counts |
+|---|---|
+| In view | At any time |
+| Not in view: dark screen, or another app in front | Only after the whole read-back or announcement was spoken. Otherwise it is spoken again |
+
+A no always counts. A tap on a button always counts. A question such as "yes?" is never a yes. Words that hold both a yes and a no are never a yes.
 
 Outcomes are reported only as known: sent, partly sent, not sent, or can't tell.
 
@@ -108,6 +130,7 @@ Outcomes are reported only as known: sent, partly sent, not sent, or can't tell.
 | Several people | "call Ravi and Neha" | Do nothing |
 | WhatsApp or video call | "call Ravi on WhatsApp" | Do nothing |
 | Money, photos, files | "send Ravi money" | Do nothing |
+| Contacts can't be read just now | | Say so. Don't say the person is missing |
 | Person not in contacts | "call Zubin" | Say they can't be found |
 | Contact without a number | | Say so |
 | Missing permission | | Say what is missing or that it did not happen |
@@ -120,14 +143,16 @@ First match wins. "Same name" means the same words, or the same words in the oth
 |---|---|---|
 | 1 | A name rule fits one contact | Act |
 | 2 | Name rules with the same name point to different people | Ask |
-| 3 | Only one contact has the name, such as "Neha" for Neha Kapoor | Act |
-| 4 | Several share it, the top one has `picksToAct` picks in a row for that name, and a lead of at least `clearLead` | Act |
-| 5 | Several share it otherwise | Ask |
-| 6 | The name only sounds or looks similar, such as "Raavi" for Ravi | Always ask |
-| 7 | Nothing is close | Say so |
+| 3 | Only one contact has the name, and any words left out are common surnames or initials, such as "Neha" for Neha Kapoor | Act |
+| 4 | A role word was left out, such as "Meena" for Meena Office | Ask. Only a name rule stops it asking |
+| 5 | The name has `picksToAct` picks in a row for one contact, who is the only match or leads by at least `clearLead` | Act |
+| 6 | Several share the name, or another unusual word was left out, such as "Dev" for Dev Zutshi | Ask |
+| 7 | The name only sounds or looks similar, such as "Raavi" for Ravi | Always ask |
+| 8 | Nothing is close | Say so |
 
 - A fuller match beats a partial one: "Asha Verma" beats "Asha Verma Office".
-- Family and role words need the whole saved name. "Papa" and "dad" call a contact saved as Papa. One saved as "Ravi Papa" is only offered.
+- Role words are family words ("papa", "didi"), titles ("sir", "Dr"), jobs ("driver", "electrician"), places ("office", "gym"), and tags such as "friend", "new" and SIM names.
+- A role said alone needs the whole saved name. "Papa" and "dad" call a contact saved as Papa. One saved as "Ravi Papa" is only offered.
 - "Ji" is ignored in names.
 - Someone picked before for a similar-sounding name is offered too.
 - One person saved twice, with the same name and overlapping numbers, counts once.
@@ -182,7 +207,7 @@ Only the ordinary WhatsApp app is supported, not WhatsApp Business. After the ye
 | App | WhatsApp is in front, and its chat opened after the yes |
 | Person | The chat title is the contact's name, or the full number if WhatsApp shows a number |
 | Shared name | No other contact with a different number has the same name |
-| Group | The line under the title doesn't look like a group, and isn't unrecognised |
+| Group | The line under the title is about one person, or is missing. WhatsApp hides it for some people. A group or an unrecognised line fails |
 | Text | The message box holds exactly the confirmed text |
 | Send button | Exactly one, visible and enabled |
 | Speed | The look took no longer than `slowReadLimit` |
@@ -203,10 +228,11 @@ WhatsApp's screen is read only while a confirmed message is being sent.
 | Start | The Dark screen button, or by itself while a WhatsApp message is sent (a setting, on by default) |
 | Needs | Accessibility and phone access, and no call or alarm in progress. If it can't start, a WhatsApp send goes on in view |
 | Talk | Hold anywhere |
+| Questions | Stay on the dark screen, because they are spoken. This includes choosing a person, number, app or SIM |
 | Leave | Double tap, a volume key, or the power button |
 | Hint | Show how to leave when it starts and on each touch |
 | Time limit | `darkScreenLimit` after the last command |
-| Lifts by itself | For a call, an alarm, the dialler, YouTube, a SIM question, when replies can't be spoken, when a WhatsApp send isn't proved, and on any error |
+| Lifts by itself | For a call, an alarm, the dialler, YouTube, when replies can't be spoken, when a call needs a tap, when a WhatsApp send isn't proved, and on any error |
 | Frozen app | Ends itself after `darkHangLimit`, which removes the cover |
 | Leaving during a WhatsApp send | Stops the send if Send has not been pressed |
 
@@ -222,7 +248,9 @@ WhatsApp's screen is read only while a confirmed message is being sent.
 | Saved contact with an emergency number | Same: dialler only |
 | Mixed with a stop | "stop, call an ambulance" is a request. "Don't call the police" is not |
 | Inside a message | "text Ravi the ambulance has arrived" is a message |
-| Bare word as an answer | "ambulance" alone in `AskText`, `ChoosePerson` or `ChooseNumber` is an answer. "Call an ambulance" is a request |
+| Bare word, such as "ambulance" or "112", in `AskText` | Ask "Open the emergency dialler, or send that word?". "Yes" or the same word again opens it. "Send that word" makes it the message |
+| Bare word at any other question | A request, unless it is exactly a saved contact's name or a number on offer |
+| "Call an ambulance" at any question | A request |
 | Practice mode | No change |
 
 ## Practice mode
@@ -245,6 +273,7 @@ A message read back in practice mode stays practice, even if the mode is turned 
 | Internet | The app has no internet permission |
 | Learned data | Private app storage, left out of backups, never logged. At most `historyLimit` picks and `historyLimit` contact events |
 | Contacts | Read when needed, not copied to storage |
+| Texts being sent | The number only, until the result is known. If the app was closed first, say at the next start that the result is unknown |
 | Conversation | Last `conversationLines` lines, in memory only |
 | Voice | Never recorded by the app. Recognised on the phone when supported; otherwise the phone's speech service, which may send it to its provider |
 
@@ -271,6 +300,8 @@ None can be changed by the owner.
 | `callCancelWindow` | 6 seconds | From the end of the announcement to the call |
 | `announceCap` | 15 seconds | Longest wait for the announcement to end |
 | `lateSpeechGrace` | 10 seconds | Most extra time for someone still talking when the window ends |
+| `cancelReadyTime` | 1 second | How long listening must have been ready before a spoken call starts |
+| `cancelReadyCap` | 4 seconds | Longest wait for that after the window ends |
 | `confirmExpiry` | 60 seconds | Waiting for a yes or a tap |
 | `questionExpiry` | 120 seconds | Waiting for any other answer |
 | `callResultLimit` | 10 seconds | Waiting to hear that a call started |
@@ -307,9 +338,7 @@ Practice mode is off. There is one SIM and nothing has been learned.
 
 Milestones are in [`../plan/README.md`](../plan/README.md).
 
-- `TODO(spec, blocks: M0)` — WhatsApp hides the line under the title for some people, so its absence can't rule out a group. Press Send anyway? **Default:** yes, if every other check passes.
-- `TODO(spec, blocks: M1)` — If the phone can't listen during `CallWindow` (no microphone access, no speech service, or the app is out of view), may the call still start by itself? **Default:** no, go to `CallNeedsTap`.
-- `TODO(spec, blocks: M1)` — Should the dark screen also lift to choose a person, number or app? **Default:** no, only for a SIM or when replies can't be spoken.
+- `TODO(spec, blocks: M1)` — Where does the AI model run, and what may it see? **Default:** on the phone, with only the words of the command.
 - `TODO(spec, blocks: M1)` — Should it remember which number to use for a person with several? **Default:** no, ask each time.
 - `TODO(spec, blocks: M3)` — [`../idea.md`](../idea.md) wants a call to start within 3 seconds, which `callCancelWindow` rules out. What should be measured? **Default:** the announcement starts within 3 seconds.
 - `TODO(spec, blocks: M3)` — Which app plays a named film? **Default:** YouTube search only.
@@ -321,4 +350,4 @@ Milestones are in [`../plan/README.md`](../plan/README.md).
 - Reading or replying to incoming messages.
 - WhatsApp calls, group messages and WhatsApp Business.
 - Payments, photos, files, alarms and reminders.
-- Cloud AI and Play Store release.
+- Play Store release.

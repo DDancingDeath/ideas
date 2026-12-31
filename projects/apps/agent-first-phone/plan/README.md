@@ -6,12 +6,12 @@ The plan answers **what to do next and in what order**, not what to build.
 
 The [spec](../spec/README.md) is written. The app lives in a separate private repo, `DDancingDeath/agent-first-phone`; its README says what is built and tested. Nothing has been tested on a phone.
 
-**Next:** settle the [differences](#differences-to-settle), then do the [phone checklist](#test-on-a-real-phone).
+**Next:** do the [phone checklist](#test-on-a-real-phone), then add the AI model in M1.
 
 ## Roadmap
 
 - **M0 — Prove the actions**: typed commands on a real phone, first in practice mode, then real calls, texts and WhatsApp to a test contact. Includes the dark screen.
-- **M1 — Talk to it**: the same by voice, with about 40 real commands in English and Hinglish. It asks when it isn't sure who I mean.
+- **M1 — Talk to it**: the same by voice, with about 40 real commands in English and Hinglish. It asks when it isn't sure who I mean. Then an AI model for understanding commands, compared with the fixed rules on commands neither has seen.
 - **M2 — Make it the home screen**: becomes the launcher, with a way back to the normal one and an emergency call button.
 - **M3 — Live with it for a day**: use it as my only home screen, write down every time I had to leave it, and decide whether to go on.
 
@@ -39,28 +39,21 @@ Use a **test contact** whose phone you control, and a spare WhatsApp account if 
 | 8 | Say yes to that WhatsApp message | The screen goes dark, the chat opens, and it says the chat and text matched. The draft is unsent. Delete it |
 | 9 | Start another message, wait past the confirmation limit, then say yes | It says it stopped waiting. The yes does nothing |
 | 10 | Turn on the dark screen. Hold to give a command, then double tap. Repeat with a volume key | It hears the command. Both ways leave the dark screen |
-| 11 | Turn on the dark screen and call this phone from another one | The dark screen lifts and the call can be answered |
-| 12 | Type "call police". **Don't press call** | The dialler opens with 112 and nothing is dialled. Go back |
+| 11 | On the dark screen, say "SMS", the test contact's name and "I'm late". Hold to talk before it finishes reading, and say yes | It reads the whole message again and waits. Then cancel |
+| 12 | Turn on the dark screen and call this phone from another one | The dark screen lifts and the call can be answered |
+| 13 | Type "call police". **Don't press call** | The dialler opens with 112 and nothing is dialled. Go back |
 
 **In real use, only if every step above passed**
 
 | # | Do | Expect |
 |---|---|---|
-| 13 | Turn practice mode off and call the test contact. Say nothing | It asks before turning off. The call starts on speaker after the window. With two SIMs and no default, it asks which first |
-| 14 | Send the test contact a text and say yes once | It arrives once, and the app says it was sent |
-| 15 | Send the test contact a WhatsApp message and say yes once | It arrives once in the right chat, and the app comes back. If a check fails, it doesn't press Send and says why |
-| 16 | Open Learned and delete one item | It lists the people you contacted, and the item goes |
-
-## Differences to settle
-
-The spec is the target. These places in the code repo disagree with it or with each other:
-
-- `docs/architecture.md` rule 3 says a shared name always asks unless there is a name rule. The code can also act after repeated picks, as the spec and its README say. Fix the doc.
-- Its README says the dark screen lifts when something must be chosen on screen. The code lifts it only for a SIM question or when it can't speak. See the open question in the spec.
-- `docs/architecture.md` rule 5 says it stops if it can't tell which WhatsApp chat is open. The code goes on when the line under the title is missing. See the open question in the spec.
-- The code starts a call by itself even when it can't listen for "cancel". The spec's default is to wait for a tap.
+| 14 | Turn practice mode off and call the test contact. Say nothing | It asks before turning off. The call starts on speaker after the window. With two SIMs and no default, it asks which first |
+| 15 | Send the test contact a text and say yes once | It arrives once, and the app says it was sent |
+| 16 | Send the test contact a WhatsApp message and say yes once | It arrives once in the right chat, and the app comes back. If a check fails, it doesn't press Send and says why |
+| 17 | Open Learned and delete one item | It lists the people you contacted, and the item goes |
 
 ## Research
+
 ### What the research found
 
 - Calls and texts have direct Android support.
@@ -92,7 +85,7 @@ The spec is the target. These places in the code repo disagree with it or with e
 
 ## Known issues / debt
 
-- See [differences to settle](#differences-to-settle). Other issues belong in the code repo.
+- Fixed rules miss some everyday phrasings. See the last entry in the decision log. Other issues belong in the code repo.
 
 ## Decision log
 
@@ -103,3 +96,4 @@ The spec is the target. These places in the code repo disagree with it or with e
 - 2026-12-31 · Practice mode on by default · Mistakes are harmless until I trust it · Considered: real actions from the start
 - 2026-12-31 · Accessibility overlay for the dark screen · It covers other apps without rooting, and the same access presses Send in WhatsApp · Considered: turning the screen off, virtual display
 - 2026-12-31 · Calls use a cancel countdown; messages need a yes · A call can be stopped or hung up, but a sent message can't be taken back reliably · Considered: a yes for both, no check for calls
+- 2026-12-31 · Next stage: an AI model for understanding commands; fixed rules stay for confirmation and safety · Fixed rules understood 85% of 40 unseen commands. That is one small sample, not tested on a phone · Considered: adding more rules, AI for every step

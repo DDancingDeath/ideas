@@ -44,7 +44,7 @@ Starting targets for the prototype, to be adjusted once it can be measured:
 ## Open questions
 
 - [x] **How does it start listening?** Press to talk. A wake word comes later.
-- [x] **Where does the thinking happen?** On the phone, with fixed rules. No cloud AI for now.
+- [x] **Where does the thinking happen?** Fixed rules on the phone first, then an AI model for understanding commands only. Confirmation and safety stay fixed rules.
 - [x] **What works without internet?** Typed commands, calls and texts. Speech works offline only if the phone supports it. WhatsApp and YouTube need internet.
 - [x] **What needs a yes?** Every message. Calls are announced and can be cancelled. See [confirmation rules](./spec/README.md#confirmation-rules).
 - [x] **How do I see what it did?** The conversation on screen, and a Learned screen where each item can be deleted. There is no undo for a call or message.
